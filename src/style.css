@@ -1,0 +1,350 @@
+@import "./styles/fonts.css";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Anime Ace 2.0 BB";
+}
+
+html,
+body {
+  overflow: hidden;
+}
+
+#experience-wrapper {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+}
+
+#experience-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* ================================
+   CORNER INFO (text + clock)
+================================ */
+.corner-info {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+  z-index: 3;
+  user-select: none;
+}
+
+.corner-info__text {
+  font-size: 12px;
+  color: var(--color-corner-text);
+  transition: color 0.8s ease;
+  line-height: 1.2;
+  font-weight: bold;
+}
+
+.corner-info__clock {
+  font-size: 10px;
+  color: var(--color-corner-text);
+  transition: color 0.8s ease;
+  opacity: 0.8;
+  line-height: 1.2;
+  font-weight: bold;
+}
+
+/* ================================
+   THEME VARIABLES - CHAD
+================================ */
+#ui-chad {
+  /* Day */
+  clip-path: inset(0 calc(100% - var(--slider-x)) 0 0);
+
+  --color-modal-bg: #000000;
+  --color-modal-text: #ffffff;
+  --color-preloader-bg: #282828;
+  --color-progress-bg: #4e4e4e;
+  --color-progress-bar: #ead83a;
+  --color-corner-text: #ffffff;
+}
+
+body.night-theme #ui-chad {
+  /* Night */
+  --color-modal-bg: #0a0f2e;
+  --color-modal-text: #a0b4d6;
+  --color-preloader-bg: #0a0f2e;
+  --color-progress-bg: #1a2a4a;
+  --color-progress-bar: #4a6fa5;
+  --color-corner-text: #a0b4d6;
+}
+
+/* ================================
+   THEME VARIABLES - CAPYBARA
+================================ */
+#ui-capybara {
+  clip-path: inset(0 0 0 var(--slider-x));
+
+  --color-modal-bg: #ffffff;
+  --color-modal-text: #000000;
+  --color-preloader-bg: #f7bf76;
+  --color-progress-bg: #e0a855;
+  --color-progress-bar: #ffffff;
+  --color-corner-text: #000000;
+}
+
+body.night-theme #ui-capybara {
+  /* Night */
+  --color-modal-bg: #0d1b2a;
+  --color-modal-text: #a0b4d6;
+  --color-preloader-bg: #0d1b2a;
+  --color-progress-bg: #1a2a4a;
+  --color-progress-bar: #2a4a8c;
+  --color-corner-text: #a0b4d6;
+}
+
+/* ================================
+   SLIDER VARIABLES
+================================ */
+:root {
+  --color-slider-line: #ffffff;
+  --color-slider-handle: #ffffff;
+}
+
+body.night-theme {
+  --color-slider-line: #4a6fa5;
+  --color-slider-handle: #1a2a6c;
+}
+
+/* UI */
+.ui-panel {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000000;
+}
+
+.ui-panel button,
+.ui-panel .modal {
+  pointer-events: all;
+}
+
+/* Modals */
+.modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  z-index: 10000001;
+  background-color: var(--color-modal-bg);
+  color: var(--color-modal-text);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    background-color 0.8s ease,
+    color 0.8s ease;
+}
+
+.modal__title {
+  font-size: 18px;
+  font-weight: bold;
+  text-align: start;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  padding-top: 12px;
+  /* font-family: "BadaBoom BB"; */
+}
+
+.modal__paragraph {
+  font-size: 14px;
+}
+
+.modal-open {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.modal__wrapper {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 60px 40px;
+}
+
+.modal__border {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.modal__wrapper > *:not(.modal__border):not(.modal__close-button) {
+  position: relative;
+  z-index: 1;
+}
+
+.modal__close-button {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-close-button);
+  transition: color 0.8s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal__close-button svg {
+  width: 24px;
+  height: 24px;
+}
+
+.modal__close-button:hover {
+  cursor: pointer;
+}
+
+/* Slider */
+#compare-slider {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  width: 40px;
+  height: 100%;
+  transform: translateX(-50%);
+  cursor: ew-resize;
+  z-index: 10000001;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  touch-action: none;
+}
+
+#compare-slider__line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 100%;
+  background: rgb(0, 0, 0);
+  /* background: transparent; */
+  pointer-events: none;
+  transition: background 0.8s ease;
+}
+
+#compare-slider__handle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--color-slider-handle);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  pointer-events: none;
+  user-select: none;
+  display: none;
+  /* transition: background 0.8s ease; */
+}
+
+/* Preloader */
+.preloader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-preloader-bg);
+  transition: background 0.8s ease;
+  z-index: 15;
+}
+
+.preloader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.preloader__progress-wrapper {
+  width: 250px;
+  height: 10px;
+  background: var(--color-progress-bg);
+  border-radius: 50px;
+  outline: 3px solid black;
+  transition: background 0.8s ease;
+}
+
+.preloader__progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--color-progress-bar);
+  border-radius: 50px;
+  transition:
+    width 0.3s ease,
+    background 0.8s ease;
+}
+
+/* Theme Toggle */
+.night-toggle {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  pointer-events: all;
+  user-select: none;
+}
+
+.night-toggle__track {
+  width: 52px;
+  height: 28px;
+  background: #f0c040;
+  border-radius: 999px;
+  position: relative;
+  transition: background 0.4s ease;
+  outline: 3px solid black;
+  inset: -2px;
+}
+
+.night-toggle__track--night {
+  background: #1a2a6c;
+  outline: 3px solid black;
+  inset: -2px;
+}
+
+.night-toggle__thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.4s ease;
+  outline: 3px solid black;
+}
+
+.night-toggle__thumb--night {
+  transform: translateX(24px);
+}
